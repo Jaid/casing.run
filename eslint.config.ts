@@ -1,7 +1,4 @@
-import type {Linter} from 'eslint'
+import jaid from 'eslint-config-jaid'
+import {defineConfig, globalIgnores} from 'eslint/config'
 
-import {makeEslintConfig} from 'eslint-config-jaid'
-
-const config: Array<Linter.Config> = makeEslintConfig()
-
-export default config
+export default defineConfig(jaid, globalIgnores(['.wrangler/']))

@@ -1,100 +1,57 @@
-.header
-  text-align: center
-  display: flex
-  min-width: 8.5ch
-  justify-content: end
-  place-self: stretch
-  align-items: center
-
 .arrow
-  display: flex
-  justify-content: center
-  font-size: 1rem
-  opacity: 25%
+  text-align: center
+  opacity: 50%
   padding: toSquat(1rem)
   @include squat
     display: none
 
-.inputWrapper
-  display: flex
-  justify-content: center
-
-input
-  color: inherit
-  font-family: inherit
-  &:read-only
-    &:focus
-      outline: none
-      box-shadow: none
-
 .input
   width: 100%
   padding: 0.75rem 1rem
-  border: 1px solid #333
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent)
   border-radius: toNarrow(50px)
   background: transparent
   font-size: 1.1rem
-  outline: none
   &::placeholder
-    color: inherit
-    opacity: 50%
     transition: opacity 100ms
-  &:focus
-    border-color: #777
-    &::placeholder
-      opacity: 10%
+  &:focus::placeholder
+    opacity: 55%
   @include narrow
     border-inline: none
 
 .item
   display: flex
-  align-items: baseline
+  align-items: center
   gap: 0.5rem
-  overflow: hidden
   margin-top: toSquat(6px)
+  background: light-dark(oklch(86% 0.12 var(--hue)), oklch(40% 0.4 var(--hue)))
   transition: opacity 100ms
 
-.equal:not(:hover)
-  opacity: 30%
+.equal:not(:hover, :focus-within)
+  opacity: 50%
 
 .touching
-  background: oklch(40% 0.4 340)
+  --hue: 340
 
 .underscore
-  background: oklch(40% 0.4 220)
+  --hue: 220
 
 .dash
-  background: oklch(40% 0.4 200)
+  --hue: 200
 
 .space
-  background: oklch(40% 0.4 180)
+  --hue: 180
 
 .name
-  opacity: 80%
-  text-transform: capitalize
-
-.button
-  display: none
-  font-family: Symbols Nerd Font Mono, sans-serif
-  cursor: pointer
-  user-select: none
-  width: stretch
+  flex: 0 0 14ch
   text-align: end
-
-.item:hover
-  .name
-    display: none
-  .button
-    display: initial
 
 .result
   flex: 1
-  font-family: JetBrainsMono NF, JetBrains Mono, Iosevka, Symbols Nerd Font Mono, monospace
-  word-break: break-all
-  background: rgb(0 0 0 / 20%)
+  min-width: 0
+  align-self: stretch
+  font-family: JetBrains Mono NF, JetBrains Mono, Iosevka, monospace
+  background: rgb(0 0 0 / 15%)
   border: none
   font-size: 120%
-  padding-left: 2rem
-  padding-top: 0.5rem
-  padding-bottom: 0.5rem
-  align-self: normal
+  padding: 0.5rem clamp(0.5rem, 4vw, 2rem)

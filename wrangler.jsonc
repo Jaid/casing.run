@@ -4,7 +4,6 @@
   "pages_build_output_dir": "dist",
   "vars": {
     "SKIP_DEPENDENCY_INSTALL": "1",
-    "BUN_VERSION": "1.4.2"
-  },
-  "no_bundle": true
+    "BUN_VERSION": "1.4.5"
+  }
 }

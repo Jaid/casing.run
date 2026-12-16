@@ -3,70 +3,65 @@
   "displayName": "Casing.run",
   "version": "0.1.0",
   "type": "module",
+  "private": true,
+  "description": "live text converter for common casing conventions",
+  "homepage": "https://casing.run",
   "funding": "https://github.com/sponsors/Jaid",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jaid/casing.run.git"
   },
-  "exports": {
-    ".": {
-      "default": "./src/main.tsx"
-    }
-  },
   "imports": {
     "#component/*": "./src/components/*/index.tsx",
-    "#src/*": "./src/*",
-    "#root/*": "./*"
+    "#src/*": "./src/*"
   },
   "scripts": {
-    "build": "bun run vite build --mode development",
-    "build:production": "bun run vite build --mode production",
-    "lint": "tsc --noEmit --noUnusedLocals --pretty false && knip-bun --exclude dependencies --reporter json",
-    "serve": "bun run build:production && bun run vite --port 443 --host 0.0.0.0 preview --outDir dist",
-    "test": "bun test --max-concurrency 1 ./test",
-    "test-live": "bun run build:production && target=dist bun test test/live.test.ts",
-    "vite": "bun node_modules/vite/dist/node/cli.js --configLoader runner"
+    "build": "bun run vite build",
+    "build:dev": "bun run vite build --mode development",
+    "check": "bun run lint && bun run test && bun run test-live",
+    "dev": "bun run vite",
+    "lint": "bun run typecheck && knip-bun && bunx --bun eslint . --max-warnings 0 && bunx --bun stylelint \"src/**/*.sass\" --max-warnings 0",
+    "preview": "bun run vite preview",
+    "test": "bun test --coverage",
+    "test-live": "bun run build && bun test ./test/production.browser.ts",
+    "typecheck": "bun node_modules/typescript-native/bin/tsc --noEmit",
+    "vite": "bunx --bun vite --configLoader native"
   },
-  "patchedDependencies": {
-    "@vite-pwa/workbox-build@8.0.10": "patches/@vite-pwa%2Fworkbox-build@8.0.10.patch"
+  "overrides": {
+    "glob": "15.0.5",
+    "katex": "0.19.1"
   },
   "dependencies": {
     "clsx": "2.1.1",
     "mount-root": "0.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "vite-plugin-media-mixins": "0.10.0",
-    "vite-plugin-title": "0.6.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "autoprefixer": "10.6.1",
     "babel-plugin-react-compiler": "1.0.0",
-    "browserslist": "4.29.3",
-    "count-in-png": "0.1.0",
-    "cssnano-preset-advanced": "10.0.0",
-    "eslint": "10.12.0",
-    "eslint-config-jaid": "37.1.0",
-    "knip": "6.41.0",
-    "magicast": "0.5.5",
-    "optis": "0.3.0",
-    "postcss-normalize": "13.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-jaid": "39.0.1",
+    "knip": "6.56.2",
     "postcss-sass": "0.5.0",
-    "puppeteer-core": "25.14.0",
-    "sass-embedded": "1.105.2",
-    "stylelint": "17.16.0",
-    "stylelint-scss": "7.3.0",
+    "puppeteer-core": "26.2.0",
+    "sass-embedded": "2.0.0",
+    "stylelint": "18.2.0",
+    "stylelint-config-recommended": "19.1.0",
+    "stylelint-scss": "7.5.0",
     "tsconfig-jaid-react": "16.0.0",
-    "type-fest": "5.10.0",
     "typescript": "npm:typescript-classic@6.0.4",
-    "vite": "8.3.4",
-    "@babel/core": "8.0.7",
-    "@rolldown/plugin-babel": "0.2.4",
-    "@vite-pwa/workbox-build": "8.0.11",
-    "@vitejs/plugin-react": "6.1.2",
-    "@types/bun": "1.4.3",
-    "@types/postcss-normalize": "9.0.4",
-    "@types/react": "19.3.0",
+    "typescript-native": "npm:typescript@7.0.2",
+    "vite": "8.4.4",
+    "vite-plugin-media-mixins": "0.10.0",
+    "vite-plugin-pwa": "2.0.0",
+    "vite-plugin-title": "0.6.0",
+    "@babel/core": "8.1.8",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

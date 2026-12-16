@@ -1,5 +1,7 @@
 /out/
 /dist/
 /temp/
+/.wrangler/
+/private/
 .env
 node_modules/

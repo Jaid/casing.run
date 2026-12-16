@@ -1,6 +1,8 @@
-# Casings
+# Casing.run
 
-A web app that live-converts entered text into 11 different case formats:
+[Casing.run](https://casing.run) converts text as you type. Conversion runs in your browser and works offline after the first visit.
+
+Enter `hello world` to see all 11 formats:
 
 - **camelCase** – `helloWorld`
 - **PascalCase** – `HelloWorld`
@@ -10,18 +12,23 @@ A web app that live-converts entered text into 11 different case formats:
 - **Train-Case** – `Hello-World`
 - **COBOL-CASE** – `HELLO-WORLD`
 - **lower case** – `hello world`
-- **UPPER CASE** – `HELLO WORLD`
-- **Title Case** – `Hello World`
 - **Sentence case** – `Hello world`
+- **Title Case** – `Hello World`
+- **UPPER CASE** – `HELLO WORLD`
 
-The word-splitting algorithm handles input in any format – spaces, hyphens, underscores, camelCase and PascalCase boundaries are all detected automatically.
+You can mix separators, camelCase and acronyms in the same input: `read_HTTPStatus` becomes `read-http-status` in kebab-case. Digits stay with their word.
 
 ## Development
 
 ```bash
-bun install
-bun run vite      # dev server
-bun run lint      # type-check + knip
-bun test          # unit + component tests
-bun run test-live # production build + browser tests
+bun install --frozen-lockfile
+bun run dev       # start the Vite dev server
+bun run check     # run lint, unit tests and production browser tests
+bun run lint      # TypeScript, Knip, ESLint and Stylelint
+bun run test      # casing tests
+bun run test-live # production build and online/offline browser tests
+bun run build     # build the Pages deployment in dist/
+bun run preview   # serve dist/ locally
 ```
+
+The browser tests use the installed version of Chrome by default. Set `CHROME_PATH` for another Chromium executable. They also check online and offline conversion in Firefox when `firefox` is on `PATH` or `FIREFOX_PATH` points to its executable.

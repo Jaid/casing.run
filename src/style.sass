@@ -1,29 +1,27 @@
-@import-normalize
-@import-sanitize
-
-@font-face
-  font-family: main
-  src: local("Geologica"), local("Geologica NF")
-
-@font-face
-  font-family: code
-  src: local("JetBrains Mono"), local("JetBrains Mono NF")
-
 :root
-  color-scheme: dark
-  background: black
-  color: white
-  user-select: none
-  @include light
-    color-scheme: light
-    background: white
-    color: black
+  color-scheme: light dark
+  background: light-dark(white, black)
+  color: light-dark(black, white)
+  font-family: Geologica, Geologica NF, system-ui, sans-serif
+  line-height: 1.5
 
-a:hover
-  text-decoration: underline
+*
+  box-sizing: border-box
 
-code
-  font-family: code
+body
+  margin: 0
 
-pre>code
-  white-space: pre-wrap
+main
+  min-height: 100dvh
+  width: toNarrow(500px, 100%)
+  margin-inline: auto
+  display: flex
+  flex-direction: column
+  justify-content: center
+
+input
+  color: inherit
+  font-family: inherit
+  &::placeholder
+    color: inherit
+    opacity: 70%

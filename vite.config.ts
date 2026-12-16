@@ -1,86 +1,43 @@
-import type {PackageJson} from 'type-fest'
-import type {ConfigEnv, UserConfig} from 'vite'
-
 import babelPlugin from '@rolldown/plugin-babel'
-import {ViteWorkboxPWAPlugin as workboxPwaPlugin} from '@vite-pwa/workbox-build/build/vite/plugin'
 import reactPlugin, {reactCompilerPreset} from '@vitejs/plugin-react'
-import postcssAutoprefixer from 'autoprefixer'
-import cssnano from 'cssnano-preset-advanced'
-import postcssNormalize from 'postcss-normalize'
-import {defineConfig, mergeConfig} from 'vite'
+import {defineConfig} from 'vite'
 import mediaMixinsPlugin from 'vite-plugin-media-mixins'
+import {VitePWA as pwaPlugin} from 'vite-plugin-pwa'
 import titlePlugin from 'vite-plugin-title'
 
-import componentExportNamesPlugin from '#root/lib/componentExportNamesPlugin.ts'
-import pwaPlugin from '#root/lib/pwaPlugin.ts'
+import manifest from './package.json' with {type: 'json'}
 
-const packageJson = await Bun.file('package.json').json() as PackageJson
-const getCommonConfig = () => {
-  const config: UserConfig = {
-    build: {
-      target: 'chrome154',
-    },
-    plugins: [
-      titlePlugin(),
-      reactPlugin(),
-      babelPlugin({
-        presets: [reactCompilerPreset()],
-      }),
-      mediaMixinsPlugin(),
-    ],
-    css: {
-      postcss: {
-        plugins: [
-          postcssNormalize() as any,
-          postcssAutoprefixer,
-        ],
+export default defineConfig(({mode}) => ({
+  build: {
+    target: 'esnext',
+    modulePreload: {polyfill: false},
+    sourcemap: mode !== 'production',
+    outDir: mode === 'production' ? 'dist' : `out/build/${mode}`,
+  },
+  plugins: [
+    titlePlugin(manifest.displayName),
+    reactPlugin(),
+    babelPlugin({presets: [reactCompilerPreset()]}),
+    mediaMixinsPlugin(),
+    mode === 'production' && pwaPlugin({
+      injectRegister: 'script-defer',
+      workbox: {
+        clientsClaim: true,
+        skipWaiting: true,
+        inlineWorkboxRuntime: true,
       },
-    },
-  }
-  return config
-}
-const getDevelopmentConfig = (context: ConfigEnv) => {
-  const config: UserConfig = {
-    build: {
-      outDir: `out/build/${context.mode}`,
-    },
-    plugins: [componentExportNamesPlugin()],
-  }
-  return config
-}
-const getProductionConfig = () => {
-  const title = (packageJson.displayName || packageJson.name) as string
-  const cssnanoPlugins = cssnano().plugins.map(([createPlugin, options]) => createPlugin(options))
-  const config: UserConfig = {
-    build: {
-      assetsDir: '',
-      emptyOutDir: true,
-    },
-    plugins: [
-      pwaPlugin({
-        name: title,
-        description: packageJson.description,
-        icon: 'icon.svg',
-      }),
-      workboxPwaPlugin({
-        strategy: 'generate-sw',
-        generateSW: {
-          swDest: 'sw.js',
-          globPatterns: ['*.{js,css,html,svg}'],
-          cleanupOutdatedCaches: true,
-          clientsClaim: true,
-          skipWaiting: true,
-          navigateFallback: 'index.html',
-        },
-      }),
-    ],
-    css: {
-      postcss: {
-        plugins: cssnanoPlugins,
+      manifest: {
+        name: manifest.displayName,
+        short_name: manifest.displayName,
+        theme_color: '#000',
+        background_color: '#000',
+        icons: [{
+          src: 'icon.svg',
+          sizes: 'any',
+          type: 'image/svg+xml',
+          purpose: 'any maskable',
+        }],
       },
-    },
-  }
-  return config
-}
-const commonConfig = getCommonConfig()
-export default defineConfig(context => mergeConfig(commonConfig, (context.mode === 'production' ? getProductionConfig : getDevelopmentConfig)(context)))
+    }),
+  ],
+}))

@@ -1,3 +1,7 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-  <!-- TODO -->
+  <path fill='#182035' d='M0 0h100v100H0z'/>
+  <g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='6'>
+    <path stroke='#fff' d='m18 65 15-36 15 36m-24-12h18'/>
+    <path stroke='#78dfd4' d='M78 45v20m0-10a11 11 0 1 1-22 0 11 11 0 1 1 22 0'/>
+  </g>
 </svg>

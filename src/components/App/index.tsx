@@ -1,39 +1,30 @@
 import clsx from 'clsx'
 import {useState} from 'react'
 
-import {casings} from '#src/lib/casings.ts'
+import {casings, parseWords} from '#src/lib/casings.ts'
 
 import css from './style.module.sass'
 
 const placeholderText = 'Enter some text'
+const example = parseWords(placeholderText)
+const formats = casings.map(casing => ({
+  ...casing,
+  placeholder: casing.convert(example),
+}))
 
-export default () => {
+export default function App() {
   const [text, setText] = useState('')
-  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setText(event.target.value)
-  }
-  const hasText = Boolean(text.trim().length)
-  const items = Object.entries(casings).map(([key, casing]) => {
-    const value = casing.convert(text)
-    const isEqual = value === text.trim()
-    return <div key={key} className={clsx(css.item, css[casing.category], hasText && isEqual && css.equal)}>
-      <div className={css.header}>
-        <span className={css.button}>󱉨</span>
-        <span className={css.name}>{casing.id}</span>
-      </div>
-      <input className={css.result} placeholder={casing.convert(placeholderText)} readOnly type='text' value={value} />
-    </div>
-  })
+  const words = parseWords(text)
+  const trimmed = text.trim()
   return <>
-    <div className={css.inputWrapper}>
-      <input className={css.input} autoFocus placeholder={placeholderText} type='text' value={text} onChange={onChange} />
-    </div>
-    <div className={css.arrow}>
-      change casing
-    </div>
-    <div className={css.arrow}>
-      ↓
-    </div>
-    {items}
+    <input className={css.input} aria-label='Text to convert' autoCapitalize='off' autoComplete='off' autoCorrect='off' autoFocus placeholder={placeholderText} spellCheck={false} value={text} onChange={event => setText(event.currentTarget.value)} />
+    <div className={css.arrow} aria-hidden='true'>change casing ↓</div>
+    {formats.map(({name, category, convert, placeholder}) => {
+      const value = convert(words)
+      return <label key={name} className={clsx(css.item, css[category], trimmed && value === trimmed && css.equal)}>
+        <span className={css.name}>{name}</span>
+        <input className={css.result} placeholder={placeholder} readOnly value={value} />
+      </label>
+    })}
   </>
 }
