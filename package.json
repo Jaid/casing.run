@@ -39,10 +39,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "babel-plugin-react-compiler": "1.0.0",
     "eslint": "10.17.0",
     "eslint-config-jaid": "39.0.1",
     "knip": "6.56.2",
+    "oxc-transform-react": "0.163.0",
     "postcss-sass": "0.5.0",
     "puppeteer-core": "26.3.0",
     "sass-embedded": "2.1.0",
@@ -56,8 +56,6 @@
     "vite-plugin-media-mixins": "0.10.0",
     "vite-plugin-pwa": "2.0.0",
     "vite-plugin-title": "0.6.0",
-    "@babel/core": "8.1.9",
-    "@rolldown/plugin-babel": "0.3.2",
     "@vitejs/plugin-react": "6.3.1",
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",

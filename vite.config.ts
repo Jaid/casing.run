@@ -1,5 +1,4 @@
-import babelPlugin from '@rolldown/plugin-babel'
-import reactPlugin, {reactCompilerPreset} from '@vitejs/plugin-react'
+import reactPlugin from '@vitejs/plugin-react'
 import {defineConfig} from 'vite'
 import mediaMixinsPlugin from 'vite-plugin-media-mixins'
 import {VitePWA as pwaPlugin} from 'vite-plugin-pwa'
@@ -16,8 +15,7 @@ export default defineConfig(({mode}) => ({
   },
   plugins: [
     titlePlugin(manifest.displayName),
-    reactPlugin(),
-    babelPlugin({presets: [reactCompilerPreset()]}),
+    reactPlugin({compiler: true}),
     mediaMixinsPlugin(),
     mode === 'production' && pwaPlugin({
       injectRegister: 'script-defer',
