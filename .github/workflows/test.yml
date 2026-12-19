@@ -19,5 +19,5 @@ jobs:
       run: bun install --frozen-lockfile
     - name: test
       run: bun run test
-    - name: test production build
+    - name: testLive
       run: bun run test-live
