@@ -36,7 +36,6 @@ const config: Config = {
     'selector-type-no-unknown': true,
     'shorthand-property-no-redundant-values': true,
     'string-no-newline': true,
-    'syntax-string-no-invalid': true,
     'unit-no-unknown': true,
   },
 }
