@@ -49,6 +49,7 @@ const checkProduction = async (options: LaunchOptions) => {
     await page.$eval(input, field => field.select())
     await page.keyboard.press('Backspace')
     expect(await results(page)).toEqual(Object.fromEntries(casings.map(({name}) => [name, ''])))
+    // Puppeteer emulates media features over CDP, which Firefox doesn’t provide.
     if (options.browser !== 'firefox') {
       const dark = await backgroundFor(page, 'dark')
       expect(await backgroundFor(page, 'light')).not.toBe(dark)
